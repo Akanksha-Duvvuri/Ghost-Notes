@@ -1,0 +1,126 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  font-family: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  user-select: none;
+}
+
+#panel {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(150, 150, 220, 0.25);
+  border-radius: 10px;
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  position: relative;
+}
+
+#dragbar {
+  -webkit-app-region: drag; /* whole strip is draggable */
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  background: rgba(120, 130, 200, 0.12);
+  border-bottom: 1px solid rgba(150, 150, 220, 0.15);
+  flex-shrink: 0;
+}
+
+#dragdots {
+  color: rgba(200, 200, 230, 0.5);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+#controls {
+  -webkit-app-region: no-drag; /* buttons/inputs must NOT be draggable */
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#controls button {
+  background: rgba(150, 150, 220, 0.15);
+  border: 1px solid rgba(150, 150, 220, 0.3);
+  color: #d8d8ee;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+#controls button:hover {
+  background: rgba(150, 150, 220, 0.3);
+}
+
+#controls input[type="color"] {
+  width: 22px;
+  height: 22px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+#controls input[type="range"] {
+  width: 60px;
+  cursor: pointer;
+}
+
+#notesWrap {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 14px;
+}
+
+#notes {
+  outline: none;
+  line-height: 1.6;
+  user-select: text;
+  white-space: pre-wrap;
+}
+
+.line {
+  padding: 2px 6px;
+  border-radius: 4px;
+  outline: none;
+}
+
+.line.active {
+  background: rgba(150, 170, 255, 0.28);
+  box-shadow: 0 0 0 1px rgba(150, 170, 255, 0.4) inset;
+}
+
+#hint {
+  flex-shrink: 0;
+  font-size: 10px;
+  color: rgba(200, 200, 230, 0.4);
+  padding: 4px 12px 6px;
+  -webkit-app-region: drag;
+}
+
+#resizeGrip {
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 14px;
+  height: 14px;
+  cursor: nwse-resize;
+  border-right: 2px solid rgba(200, 200, 230, 0.35);
+  border-bottom: 2px solid rgba(200, 200, 230, 0.35);
+  -webkit-app-region: no-drag;
+}
+
+#notesWrap::-webkit-scrollbar { width: 6px; }
+#notesWrap::-webkit-scrollbar-thumb { background: rgba(150,150,220,0.3); border-radius: 3px; }
